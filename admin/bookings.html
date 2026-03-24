@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Booking – Admin Lingsir Ndalu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <style>
+        .filter-bar { display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; align-items:center; }
+        .filter-bar select, .filter-bar input[type=date] { padding:8px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:inherit; font-size:.82rem; outline:none; background:#fafafa; transition:border-color var(--transition); }
+        .filter-bar select:focus, .filter-bar input[type=date]:focus { border-color:var(--accent); }
+    </style>
+</head>
+<body>
+<div id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><div class="logo">Lingsir <span>Ndalu</span></div><div class="sub">Admin Panel</div></div>
+    <nav class="sidebar-nav">
+        <div class="nav-label">Menu Utama</div>
+        <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+        <a href="products.html"><i class="fas fa-tshirt"></i> Produk</a>
+        <a href="bookings.html" class="active"><i class="fas fa-calendar-alt"></i> Booking</a>
+        <div class="nav-label">Lainnya</div>
+        <a href="../index.html" target="_blank"><i class="fas fa-store"></i> Lihat Toko</a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="user-info">
+            <div class="user-avatar"><i class="fas fa-user"></i></div>
+            <div><div class="user-name">Admin</div><div class="user-role">Administrator</div></div>
+        </div>
+        <a href="../login.html" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</aside>
+
+<div class="admin-main">
+    <header class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+            <button id="sidebarToggle" onclick="toggleSidebar()" style="background:none;border:none;cursor:pointer;padding:4px;display:none;flex-direction:column;gap:4px" aria-label="Menu">
+                <span style="display:block;width:20px;height:2px;background:var(--dark);border-radius:2px"></span>
+                <span style="display:block;width:20px;height:2px;background:var(--dark);border-radius:2px"></span>
+                <span style="display:block;width:20px;height:2px;background:var(--dark);border-radius:2px"></span>
+            </button>
+            <div class="topbar-title">Manajemen Booking</div>
+        </div>
+        <div class="topbar-right"><a href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Lihat Toko</a></div>
+    </header>
+
+    <div class="admin-content">
+        <div style="margin-bottom:24px">
+            <h1 style="font-size:1.2rem;font-weight:600;color:var(--dark)">Daftar Booking</h1>
+            <p style="font-size:.82rem;color:var(--muted);margin-top:2px">Kelola dan konfirmasi jadwal kunjungan pelanggan</p>
+        </div>
+
+        <div class="card">
+            <div class="filter-bar">
+                <select id="filterStatus" onchange="renderTable()">
+                    <option value="">Semua Status</option>
+                    <option value="pending">Menunggu</option>
+                    <option value="approved">Disetujui</option>
+                    <option value="rejected">Ditolak</option>
+                </select>
+                <input type="date" id="filterTanggal" onchange="renderTable()">
+                <button class="btn btn-outline btn-sm" onclick="resetFilter()"><i class="fas fa-times"></i> Reset</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>#</th><th>Nama Pelanggan</th><th>No. HP</th><th>Tanggal</th><th>Jam</th><th>Catatan</th><th>Status</th><th>Aksi</th></tr>
+                    </thead>
+                    <tbody id="bookingTableBody"></tbody>
+                </table>
+            </div>
+            <div id="emptyState" style="display:none;text-align:center;padding:60px;color:var(--muted)">
+                <i class="fas fa-calendar-times" style="font-size:3rem;color:var(--border);margin-bottom:16px;display:block"></i>
+                <p style="font-size:.9rem">Tidak ada booking ditemukan</p>
+            </div>
+            <div style="margin-top:16px;font-size:.82rem;color:var(--muted)" id="resultCount"></div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/admin.js"></script>
+<script>
+function renderTable() {
+    const status  = document.getElementById('filterStatus').value;
+    const tanggal = document.getElementById('filterTanggal').value;
+    let all = JSON.parse(localStorage.getItem('bookings') || '[]');
+    if (status)  all = all.filter(b => b.status === status);
+    if (tanggal) all = all.filter(b => b.tanggal === tanggal);
+
+    const tbody = document.getElementById('bookingTableBody');
+    const empty = document.getElementById('emptyState');
+    document.getElementById('resultCount').textContent = `Menampilkan ${all.length} booking`;
+
+    if (all.length === 0) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+
+    tbody.innerHTML = all.map((b, i) => {
+        const tgl = new Date(b.tanggal).toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
+        return `<tr>
+            <td style="color:var(--muted);font-size:.78rem">${i+1}</td>
+            <td style="font-weight:600">${b.nama}</td>
+            <td><a href="https://wa.me/${b.nohp.replace(/\D/g,'')}" target="_blank" style="color:var(--accent);display:flex;align-items:center;gap:5px;font-size:.82rem"><i class="fab fa-whatsapp"></i>${b.nohp}</a></td>
+            <td>${tgl}</td>
+            <td><span style="background:var(--bg);padding:3px 9px;border-radius:6px;font-size:.8rem;font-weight:600">${b.jam}</span></td>
+            <td style="max-width:140px;font-size:.8rem;color:var(--muted)">${b.catatan || '–'}</td>
+            <td>${badgeHTML(b.status)}</td>
+            <td>
+                ${b.status === 'pending' ? `
+                <div style="display:flex;gap:6px">
+                    <button class="btn btn-success btn-sm" onclick="aksi(${b.id},'approved')" title="Setujui"><i class="fas fa-check"></i></button>
+                    <button class="btn btn-danger btn-sm"  onclick="aksi(${b.id},'rejected')" title="Tolak"><i class="fas fa-times"></i></button>
+                </div>` : '<span style="color:#ccc;font-size:.8rem">–</span>'}
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+function aksi(id, status) {
+    updateBookingStatus(id, status);
+    renderTable();
+}
+
+function resetFilter() {
+    document.getElementById('filterStatus').value = '';
+    document.getElementById('filterTanggal').value = '';
+    renderTable();
+}
+
+renderTable();
+</script>
+</body>
+</html>

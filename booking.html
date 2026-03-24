@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Kunjungan – Lingsir Ndalu Grosir</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .booking-page { background: linear-gradient(160deg, #FFF0F2 0%, #FFF5E1 50%, #fff 100%); min-height: calc(100vh - 68px); padding: 52px 5% 80px; }
+        .booking-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start; }
+        .booking-info { position: sticky; top: 88px; }
+        .booking-info h1 { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--dark); line-height: 1.2; margin-bottom: 12px; }
+        .booking-info p { font-size: .875rem; color: var(--muted); line-height: 1.8; margin-bottom: 28px; }
+        .info-card { background: #fff; border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); margin-bottom: 16px; }
+        .info-card h3 { font-size: .85rem; font-weight: 600; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .info-card h3 i { color: var(--accent); }
+        .jam-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .jam-chip { background: var(--secondary); color: var(--dark); font-size: .78rem; font-weight: 500; padding: 4px 12px; border-radius: 12px; }
+        .booking-form-card { background: #fff; border-radius: 20px; padding: 36px; box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
+        .form-section-title { font-size: .75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 16px; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+        .form-section-title:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--dark); margin-bottom: 7px; }
+        .form-group label .req { color: var(--accent); margin-left: 2px; }
+        .input-wrap { position: relative; }
+        .input-wrap i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .85rem; pointer-events: none; }
+        .input-wrap input, .input-wrap textarea { width: 100%; padding: 11px 14px 11px 38px; border: 1.5px solid var(--border); border-radius: 10px; font-family: inherit; font-size: .9rem; outline: none; transition: border-color .25s, box-shadow .25s; background: #fafafa; color: var(--text); }
+        .input-wrap textarea { padding-top: 11px; resize: vertical; min-height: 80px; }
+        .input-wrap input:focus, .input-wrap textarea:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(232,160,168,.12); }
+        .jam-picker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px; }
+        .jam-btn { padding: 11px 6px; border: 1.5px solid var(--border); border-radius: 10px; text-align: center; cursor: pointer; font-size: .82rem; font-weight: 600; transition: all .25s; background: #fafafa; color: var(--text); user-select: none; }
+        .jam-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(232,160,168,.06); }
+        .jam-btn.selected { border-color: var(--accent); background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(232,160,168,.35); }
+        .jam-legend { display: flex; gap: 16px; margin-top: 10px; font-size: .75rem; color: var(--muted); }
+        .jam-legend span { display: flex; align-items: center; gap: 5px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-available { background: var(--border); border: 1.5px solid #ccc; }
+        .dot-selected { background: var(--accent); }
+        .btn-submit-booking { width: 100%; background: var(--accent); color: #fff; border: none; padding: 15px; border-radius: 12px; font-family: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; transition: all .25s; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 16px rgba(232,160,168,.35); }
+        .btn-submit-booking:hover { background: var(--accent-dk); transform: translateY(-1px); }
+        .form-error { color: #c0392b; font-size: .78rem; margin-top: 5px; display: none; }
+        .success-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+        .success-overlay.show { display: flex; }
+        .success-box { background: #fff; border-radius: 24px; padding: 48px 40px; text-align: center; max-width: 460px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.15); }
+        .success-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), #FFE4E8); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 2rem; color: var(--accent); }
+        .success-detail { background: var(--secondary); border-radius: 12px; padding: 16px; margin-bottom: 28px; text-align: left; font-size: .82rem; color: var(--dark); }
+        .success-detail .row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--border); }
+        .success-detail .row:last-child { border-bottom: none; }
+        .success-detail .row span:first-child { color: var(--muted); }
+        .btn-success-primary { display: block; background: var(--accent); color: #fff; padding: 13px; border-radius: 12px; font-weight: 700; font-size: .9rem; margin-bottom: 10px; transition: background .25s; }
+        .btn-success-primary:hover { background: var(--accent-dk); }
+        .btn-success-outline { display: block; border: 1.5px solid var(--border); color: var(--muted); padding: 12px; border-radius: 12px; font-size: .9rem; transition: all .25s; }
+        .btn-success-outline:hover { border-color: var(--accent); color: var(--accent); }
+        @media(max-width: 768px) { .booking-container { grid-template-columns: 1fr; gap: 28px; } .booking-info { position: static; } .booking-form-card { padding: 24px 20px; } .success-box { padding: 36px 24px; } }
+        @media(max-width: 400px) { .jam-picker-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="navbar-brand">Lingsir <span>Ndalu</span></a>
+    <div class="nav-desktop">
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="booking.html" class="active">Booking</a>
+        <a href="riwayat.html">Riwayat</a>
+        <a href="login.html">Masuk</a>
+        <a href="register.html">Daftar</a>
+        <a href="admin/dashboard.html" style="color:var(--accent);font-weight:600"><i class="fas fa-lock" style="font-size:.75rem"></i> Admin</a>
+    </div>
+    <a href="booking.html" class="btn-nav-booking">Booking Sekarang</a>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile" id="navMobile">
+    <a href="index.html">Beranda</a>
+    <a href="katalog.html">Katalog</a>
+    <a href="booking.html">Booking</a>
+    <a href="riwayat.html">Riwayat Booking</a>
+    <a href="login.html">Masuk</a>
+    <a href="register.html">Daftar Akun</a>
+    <a href="admin/dashboard.html" style="color:var(--accent);font-weight:600"><i class="fas fa-lock"></i> Admin Panel</a>
+    <a href="booking.html" class="btn-mobile-booking">Booking Sekarang</a>
+</div>
+
+<div class="booking-page">
+    <div class="booking-container">
+
+        <!-- Kiri: Info Panel -->
+        <div class="booking-info">
+            <h1>Booking Kunjungan Toko</h1>
+            <p>Pesan jadwal kunjungan Anda dan kami akan siapkan pelayanan terbaik untuk Anda.</p>
+            <div class="info-card">
+                <h3><i class="fas fa-clock"></i> Jam Operasional</h3>
+                <div class="jam-list">
+                    <span class="jam-chip">Senin – Sabtu</span>
+                    <span class="jam-chip">08.00 – 16.00</span>
+                    <span class="jam-chip">Istirahat 12.00 – 13.00</span>
+                </div>
+            </div>
+            <div class="info-card">
+                <h3><i class="fas fa-info-circle"></i> Informasi Penting</h3>
+                <ul style="font-size:.82rem;color:var(--muted);line-height:1.9;padding-left:16px">
+                    <li>Booking bersifat gratis</li>
+                    <li>Konfirmasi via WhatsApp</li>
+                    <li>Harap datang tepat waktu</li>
+                    <li>Slot yang sudah dipesan tidak bisa dipilih</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3><i class="fas fa-map-marker-alt"></i> Lokasi Toko</h3>
+                <p style="font-size:.82rem;color:var(--muted);line-height:1.7">Jl. Contoh No. 123, Kota Anda<br>Hubungi: 0812-3456-7890</p>
+            </div>
+        </div>
+
+        <!-- Kanan: Form -->
+        <div class="booking-form-card">
+            <form id="bookingForm" onsubmit="submitBooking(event)" novalidate>
+                <div class="form-section-title">Data Diri</div>
+
+                <div class="form-group">
+                    <label>Nama Lengkap <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda">
+                    </div>
+                    <div class="form-error" id="errNama"><i class="fas fa-exclamation-circle"></i> Nama wajib diisi</div>
+                </div>
+
+                <div class="form-group">
+                    <label>No. HP / WhatsApp <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <i class="fas fa-phone"></i>
+                        <input type="text" id="nohp" placeholder="Contoh: 08123456789">
+                    </div>
+                    <div class="form-error" id="errNohp"><i class="fas fa-exclamation-circle"></i> No. HP wajib diisi</div>
+                </div>
+
+                <div class="form-section-title">Jadwal Kunjungan</div>
+
+                <div class="form-group">
+                    <label>Tanggal Kunjungan <span class="req">*</span></label>
+                    <div class="input-wrap">
+                        <i class="fas fa-calendar"></i>
+                        <input type="date" id="tanggal">
+                    </div>
+                    <div class="form-error" id="errTanggal"><i class="fas fa-exclamation-circle"></i> Tanggal wajib dipilih</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Pilih Jam <span class="req">*</span></label>
+                    <div class="jam-picker-grid" id="jamGrid"></div>
+                    <div class="jam-legend">
+                        <span><span class="dot dot-available"></span> Tersedia</span>
+                        <span><span class="dot dot-selected"></span> Dipilih</span>
+                    </div>
+                    <div class="form-error" id="errJam"><i class="fas fa-exclamation-circle"></i> Jam wajib dipilih</div>
+                </div>
+
+                <div class="form-section-title">Catatan (Opsional)</div>
+
+                <div class="form-group">
+                    <label>Catatan untuk Toko</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-sticky-note" style="top:14px;transform:none"></i>
+                        <textarea id="catatan" placeholder="Produk yang ingin dilihat, ukuran, dll."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-booking">
+                    <i class="fas fa-calendar-check"></i> Konfirmasi Booking
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Sukses -->
+<div class="success-overlay" id="successOverlay">
+    <div class="success-box">
+        <div class="success-icon"><i class="fas fa-check"></i></div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--dark);margin-bottom:10px">Booking Berhasil!</h2>
+        <p style="color:var(--muted);font-size:.875rem;line-height:1.8;margin-bottom:20px">Terima kasih! Kami akan segera menghubungi Anda melalui WhatsApp untuk konfirmasi jadwal kunjungan.</p>
+        <div class="success-detail" id="successDetail"></div>
+        <a href="riwayat.html" class="btn-success-primary"><i class="fas fa-history"></i> Lihat Riwayat Booking</a>
+        <a href="katalog.html" class="btn-success-outline"><i class="fas fa-th-large"></i> Lihat Katalog Produk</a>
+        <a href="#" class="btn-success-outline" style="margin-top:8px" onclick="tutupModal();return false"><i class="fas fa-calendar-plus"></i> Buat Booking Baru</a>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">Lingsir <span>Ndalu</span></div>
+            <p class="footer-desc">Grosir daster wanita berkualitas dengan harga terjangkau. Melayani pembelian grosir dan eceran.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Navigasi</h4>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="katalog.html">Katalog Produk</a></li>
+                <li><a href="booking.html">Booking Kunjungan</a></li>
+                <li><a href="riwayat.html">Riwayat Booking</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Kategori</h4>
+            <ul>
+                <li><a href="katalog.html?kategori=motif">Daster Motif</a></li>
+                <li><a href="katalog.html?kategori=polos">Daster Polos</a></li>
+                <li><a href="katalog.html?kategori=premium">Daster Premium</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2025 Daster Collection – Lingsir Ndalu Grosir. All rights reserved.</div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+document.getElementById('tanggal').min = new Date().toISOString().split('T')[0];
+
+const jamSlots = ['08:00','09:00','10:00','11:00','13:00','14:00','15:00','16:00'];
+let selectedJam = '';
+
+function renderJam() {
+    document.getElementById('jamGrid').innerHTML = jamSlots.map(j =>
+        `<div class="jam-btn${selectedJam === j ? ' selected' : ''}" onclick="selectJam('${j}')">${j}</div>`
+    ).join('');
+}
+
+function selectJam(jam) {
+    selectedJam = jam;
+    document.getElementById('errJam').style.display = 'none';
+    renderJam();
+}
+
+function tutupModal() {
+    document.getElementById('successOverlay').classList.remove('show');
+    document.getElementById('bookingForm').reset();
+    selectedJam = '';
+    renderJam();
+}
+
+function submitBooking(e) {
+    e.preventDefault();
+    const nama    = document.getElementById('nama').value.trim();
+    const nohp    = document.getElementById('nohp').value.trim();
+    const tanggal = document.getElementById('tanggal').value;
+    const catatan = document.getElementById('catatan').value.trim();
+
+    document.getElementById('errNama').style.display    = nama    ? 'none' : 'block';
+    document.getElementById('errNohp').style.display    = nohp    ? 'none' : 'block';
+    document.getElementById('errTanggal').style.display = tanggal ? 'none' : 'block';
+    document.getElementById('errJam').style.display     = selectedJam ? 'none' : 'block';
+
+    if (!nama || !nohp || !tanggal || !selectedJam) return;
+
+    // Simpan ke localStorage sebagai simulasi
+    const booking = { id: Date.now(), nama, nohp, tanggal, jam: selectedJam, catatan, status: 'pending', createdAt: new Date().toISOString() };
+    const existing = JSON.parse(localStorage.getItem('bookings') || '[]');
+    existing.unshift(booking);
+    localStorage.setItem('bookings', JSON.stringify(existing));
+
+    // Tampilkan detail di modal
+    const tgl = new Date(tanggal).toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    document.getElementById('successDetail').innerHTML = `
+        <div class="row"><span>Nama</span><span>${nama}</span></div>
+        <div class="row"><span>No. HP</span><span>${nohp}</span></div>
+        <div class="row"><span>Tanggal</span><span>${tgl}</span></div>
+        <div class="row"><span>Jam</span><span>${selectedJam} WIB</span></div>
+        ${catatan ? `<div class="row"><span>Catatan</span><span>${catatan}</span></div>` : ''}
+    `;
+
+    document.getElementById('successOverlay').classList.add('show');
+}
+
+renderJam();
+</script>
+</body>
+</html>

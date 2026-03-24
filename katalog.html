@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Daster – Lingsir Ndalu Grosir</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, #FFF0F2 0%, #FFF5E1 100%);
+            padding: 52px 5% 44px;
+            text-align: center;
+        }
+        .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.4rem); color: var(--dark); margin-bottom: 8px; }
+        .page-hero p { color: var(--muted); font-size: .9rem; }
+        .filter-section {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 18px 5%;
+            position: sticky; top: 68px; z-index: 100;
+        }
+        .filter-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .search-wrap { flex: 1; min-width: 200px; position: relative; }
+        .search-wrap i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .85rem; }
+        .search-wrap input {
+            width: 100%; padding: 9px 14px 9px 36px;
+            border: 1.5px solid var(--border); border-radius: 10px;
+            font-family: inherit; font-size: .875rem; outline: none;
+            transition: border-color var(--transition); background: #fafafa;
+        }
+        .search-wrap input:focus { border-color: var(--accent); background: #fff; }
+        .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-tab {
+            padding: 8px 18px; border-radius: 20px; font-size: .82rem; font-weight: 500;
+            cursor: pointer; border: 1.5px solid var(--border); background: #fff;
+            color: var(--muted); transition: all var(--transition); text-decoration: none;
+        }
+        .filter-tab:hover { border-color: var(--accent); color: var(--accent); }
+        .filter-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .catalog-wrap { max-width: 1200px; margin: 0 auto; padding: 36px 5% 60px; }
+        .result-info { font-size: .85rem; color: var(--muted); margin-bottom: 24px; }
+        .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .product-card {
+            border-radius: var(--radius); overflow: hidden; background: #fff;
+            border: 1px solid var(--border); transition: transform var(--transition), box-shadow var(--transition);
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .product-card-img { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--secondary); }
+        .product-card-img .placeholder { width:100%; height:100%; display:flex; align-items:center; justify-content:center; color: var(--accent); font-size: 3rem; }
+        .badge-bs { position: absolute; top: 10px; left: 10px; background: #FFD700; color: #5C4033; font-size: .68rem; font-weight: 700; padding: 3px 9px; border-radius: 10px; }
+        .badge-kat { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.92); color: var(--dark); font-size: .68rem; font-weight: 600; padding: 3px 9px; border-radius: 10px; text-transform: capitalize; }
+        .product-card-body { padding: 14px 16px 16px; }
+        .product-card-name { font-size: .9rem; font-weight: 600; color: var(--dark); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .product-card-price { font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+        .product-card-stok { font-size: .75rem; color: var(--muted); margin-bottom: 12px; }
+        .btn-card-detail { display: block; text-align: center; background: var(--dark); color: #fff; padding: 8px; border-radius: 8px; font-size: .82rem; font-weight: 500; transition: background var(--transition); }
+        .btn-card-detail:hover { background: var(--accent); }
+        .empty-state { text-align: center; padding: 80px 20px; color: var(--muted); }
+        .empty-state i { font-size: 3.5rem; color: var(--border); margin-bottom: 16px; }
+        .empty-state h3 { font-size: 1.1rem; color: var(--dark); margin-bottom: 8px; }
+        @media(max-width: 1024px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media(max-width: 768px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } .filter-section { top: 60px; } }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <a href="index.html" class="navbar-brand">Lingsir <span>Ndalu</span></a>
+    <div class="nav-desktop">
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html" class="active">Katalog</a>
+        <a href="booking.html">Booking</a>
+        <a href="riwayat.html">Riwayat</a>
+        <a href="login.html">Masuk</a>
+        <a href="register.html">Daftar</a>
+        <a href="admin/dashboard.html" style="color:var(--accent);font-weight:600"><i class="fas fa-lock" style="font-size:.75rem"></i> Admin</a>
+    </div>
+    <a href="booking.html" class="btn-nav-booking">Booking Sekarang</a>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile" id="navMobile">
+    <a href="index.html">Beranda</a>
+    <a href="katalog.html">Katalog</a>
+    <a href="booking.html">Booking</a>
+    <a href="riwayat.html">Riwayat Booking</a>
+    <a href="login.html">Masuk</a>
+    <a href="register.html">Daftar Akun</a>
+    <a href="admin/dashboard.html" style="color:var(--accent);font-weight:600"><i class="fas fa-lock"></i> Admin Panel</a>
+    <a href="booking.html" class="btn-mobile-booking">Booking Sekarang</a>
+</div>
+    <h1>Katalog Daster</h1>
+    <p>Temukan koleksi daster berkualitas dengan harga grosir terbaik</p>
+</div>
+
+<div class="filter-section">
+    <div class="filter-inner">
+        <div class="search-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Cari nama produk...">
+        </div>
+        <div class="filter-tabs">
+            <a href="#" class="filter-tab active" data-kat="">Semua</a>
+            <a href="#" class="filter-tab" data-kat="motif">Motif</a>
+            <a href="#" class="filter-tab" data-kat="polos">Polos</a>
+            <a href="#" class="filter-tab" data-kat="premium">Premium</a>
+        </div>
+    </div>
+</div>
+
+<div class="catalog-wrap">
+    <p class="result-info" id="resultInfo"></p>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none">
+        <i class="fas fa-box-open"></i>
+        <h3>Produk tidak ditemukan</h3>
+        <p>Coba kata kunci lain atau pilih kategori berbeda</p>
+        <a href="katalog.html" style="display:inline-block;margin-top:16px;background:var(--accent);color:#fff;padding:10px 24px;border-radius:20px;font-size:.875rem;font-weight:600">Lihat Semua</a>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">Lingsir <span>Ndalu</span></div>
+            <p class="footer-desc">Grosir daster wanita berkualitas dengan harga terjangkau.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Navigasi</h4>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="katalog.html">Katalog Produk</a></li>
+                <li><a href="booking.html">Booking Kunjungan</a></li>
+                <li><a href="riwayat.html">Riwayat Booking</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Kategori</h4>
+            <ul>
+                <li><a href="katalog.html?kategori=motif">Daster Motif</a></li>
+                <li><a href="katalog.html?kategori=polos">Daster Polos</a></li>
+                <li><a href="katalog.html?kategori=premium">Daster Premium</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2025 Daster Collection – Lingsir Ndalu Grosir. All rights reserved.</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+let activeKat = '';
+let searchVal = '';
+
+// Read URL param
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('kategori')) {
+    activeKat = urlParams.get('kategori');
+    document.querySelectorAll('.filter-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.kat === activeKat);
+    });
+}
+
+function renderProducts() {
+    let filtered = products.filter(p => {
+        const matchKat = !activeKat || p.kategori === activeKat;
+        const matchSearch = !searchVal || p.nama.toLowerCase().includes(searchVal.toLowerCase());
+        return matchKat && matchSearch;
+    });
+    const grid = document.getElementById('productGrid');
+    const empty = document.getElementById('emptyState');
+    const info = document.getElementById('resultInfo');
+    if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        info.textContent = '';
+    } else {
+        empty.style.display = 'none';
+        info.textContent = `Menampilkan ${filtered.length} produk${activeKat ? ' kategori ' + activeKat : ''}${searchVal ? ' untuk "' + searchVal + '"' : ''}`;
+        grid.innerHTML = filtered.map(p => `
+            <a href="detail.html?id=${p.id}" class="product-card">
+                <div class="product-card-img">
+                    <div class="placeholder"><i class="fas fa-tshirt"></i></div>
+                    ${p.best_seller ? '<span class="badge-bs"><i class="fas fa-star"></i> Best Seller</span>' : ''}
+                    <span class="badge-kat">${p.kategori}</span>
+                </div>
+                <div class="product-card-body">
+                    <div class="product-card-name">${p.nama}</div>
+                    <div class="product-card-price">${formatRupiah(p.harga)}</div>
+                    <div class="product-card-stok"><i class="fas fa-box"></i> Stok: ${p.stok}</div>
+                    <span class="btn-card-detail">Lihat Detail</span>
+                </div>
+            </a>`).join('');
+    }
+}
+
+document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', function(e) {
+        e.preventDefault();
+        activeKat = this.dataset.kat;
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        renderProducts();
+    });
+});
+
+document.getElementById('searchInput').addEventListener('input', function() {
+    searchVal = this.value;
+    renderProducts();
+});
+
+renderProducts();
+</script>
+</body>
+</html>

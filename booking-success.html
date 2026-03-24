@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Berhasil – Lingsir Ndalu Grosir</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+    <a href="index.html" class="navbar-brand">Lingsir <span>Ndalu</span></a>
+    <div class="nav-desktop">
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="booking.html">Booking</a>
+        <a href="riwayat.html">Riwayat</a>
+        <a href="login.html">Masuk</a>
+        <a href="register.html">Daftar</a>
+        <a href="admin/dashboard.html" style="color:var(--accent);font-weight:600"><i class="fas fa-lock" style="font-size:.75rem"></i> Admin</a>
+    </div>
+    <a href="booking.html" class="btn-nav-booking">Booking Sekarang</a>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile" id="navMobile">
+    <a href="index.html">Beranda</a><a href="katalog.html">Katalog</a>
+    <a href="booking.html">Booking</a><a href="riwayat.html">Riwayat Booking</a>
+    <a href="login.html">Masuk</a><a href="register.html">Daftar Akun</a>
+    <a href="admin/dashboard.html" style="color:var(--accent);font-weight:600"><i class="fas fa-lock"></i> Admin Panel</a>
+    <a href="booking.html" class="btn-mobile-booking">Booking Sekarang</a>
+</div>
+
+<div style="min-height:calc(100vh - 68px);display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFF0F2,#FFF5E1);padding:40px 5%">
+    <div style="background:#fff;border-radius:24px;padding:56px 48px;text-align:center;max-width:480px;width:100%;box-shadow:0 8px 32px rgba(74,55,40,.12);border:1px solid #F0E0E2">
+
+        <div style="width:80px;height:80px;background:linear-gradient(135deg,#F8D7DA,#FFE4E8);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:2rem;color:#E8A0A8">
+            <i class="fas fa-check"></i>
+        </div>
+
+        <h1 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:#4A3728;margin-bottom:12px">Booking Berhasil!</h1>
+        <p style="color:#888;font-size:.9rem;line-height:1.8;margin-bottom:28px">
+            Terima kasih telah melakukan booking. Kami akan segera menghubungi Anda melalui WhatsApp untuk konfirmasi jadwal kunjungan.
+        </p>
+
+        <div id="bookingDetail" style="background:#FFF5E1;border-radius:12px;padding:16px;margin-bottom:28px;font-size:.85rem;color:#4A3728;text-align:left;display:none">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:600">
+                <i class="fas fa-calendar-check" style="color:#E8A0A8"></i> Detail Booking Anda
+            </div>
+            <div id="detailContent"></div>
+        </div>
+
+        <div style="background:#FFF5E1;border-radius:12px;padding:16px;margin-bottom:28px;font-size:.85rem;color:#4A3728;text-align:left">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><i class="fas fa-info-circle" style="color:#E8A0A8"></i><strong>Yang perlu diingat:</strong></div>
+            <ul style="padding-left:20px;color:#888;line-height:1.9">
+                <li>Tunggu konfirmasi dari admin kami</li>
+                <li>Datang tepat waktu sesuai jadwal</li>
+                <li>Bawa nomor HP yang didaftarkan</li>
+            </ul>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+            <a href="riwayat.html" style="display:block;background:#E8A0A8;color:#fff;padding:13px;border-radius:12px;font-weight:700;font-size:.9rem;transition:background .2s" onmouseover="this.style.background='#d4848d'" onmouseout="this.style.background='#E8A0A8'">
+                <i class="fas fa-history"></i> Lihat Riwayat Booking
+            </a>
+            <a href="katalog.html" style="display:block;border:1.5px solid #F0E0E2;color:#888;padding:12px;border-radius:12px;font-size:.9rem;transition:all .2s" onmouseover="this.style.borderColor='#E8A0A8';this.style.color='#E8A0A8'" onmouseout="this.style.borderColor='#F0E0E2';this.style.color='#888'">
+                <i class="fas fa-th-large"></i> Lihat Katalog Produk
+            </a>
+            <a href="booking.html" style="display:block;border:1.5px solid #F0E0E2;color:#888;padding:12px;border-radius:12px;font-size:.9rem;transition:all .2s" onmouseover="this.style.borderColor='#E8A0A8';this.style.color='#E8A0A8'" onmouseout="this.style.borderColor='#F0E0E2';this.style.color='#888'">
+                <i class="fas fa-calendar-plus"></i> Buat Booking Baru
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+// Ambil booking terakhir dari localStorage
+const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+if (bookings.length > 0) {
+    const b = bookings[0];
+    const tgl = new Date(b.tanggal).toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    document.getElementById('bookingDetail').style.display = 'block';
+    document.getElementById('detailContent').innerHTML = `
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #F0E0E2"><span style="color:#888">Nama</span><span style="font-weight:500">${b.nama}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #F0E0E2"><span style="color:#888">No. HP</span><span>${b.nohp}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #F0E0E2"><span style="color:#888">Tanggal</span><span>${tgl}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0"><span style="color:#888">Jam</span><span>${b.jam} WIB</span></div>
+    `;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+/* ── Design Tokens ──────────────────────────────────── */
+:root {
+    --primary:    #F8D7DA;
+    --secondary:  #FFF5E1;
+    --accent:     #E8A0A8;
+    --accent-dk:  #d4848d;
+    --dark:       #4A3728;
+    --text:       #333333;
+    --muted:      #888888;
+    --border:     #F0E0E2;
+    --radius:     14px;
+    --shadow:     0 4px 20px rgba(74,55,40,.08);
+    --shadow-lg:  0 8px 32px rgba(74,55,40,.12);
+    --transition: .25s ease;
+}
+
+/* ── Reset ──────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Poppins',sans-serif; color:var(--text); background:#fff; line-height:1.6; }
+a { text-decoration:none; color:inherit; }
+img { display:block; max-width:100%; }
+ul { list-style:none; }
+
+/* ── Navbar ─────────────────────────────────────────── */
+.navbar {
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 500;
+}
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--dark);
+    letter-spacing: -.3px;
+    flex-shrink: 0;
+}
+.navbar-brand span { color: var(--accent); }
+.nav-desktop { display: flex; align-items: center; gap: 28px; }
+.nav-desktop a {
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--text);
+    position: relative;
+    padding-bottom: 2px;
+    transition: color var(--transition);
+}
+.nav-desktop a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width var(--transition);
+}
+.nav-desktop a:hover, .nav-desktop a.active { color: var(--accent); }
+.nav-desktop a:hover::after, .nav-desktop a.active::after { width: 100%; }
+.btn-nav-booking {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 9px 22px;
+    border-radius: 24px;
+    font-size: .85rem;
+    font-weight: 600;
+    transition: background var(--transition), transform var(--transition);
+}
+.btn-nav-booking:hover { background: var(--accent-dk) !important; transform: translateY(-1px); }
+.btn-nav-booking::after { display: none !important; }
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    background: none;
+    border: none;
+}
+.nav-toggle span { display: block; width: 22px; height: 2px; background: var(--dark); border-radius: 2px; transition: var(--transition); }
+.nav-mobile {
+    display: none;
+    position: fixed;
+    top: 68px; left: 0; right: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 5% 20px;
+    z-index: 499;
+    flex-direction: column;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a {
+    padding: 12px 0;
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    transition: color var(--transition);
+}
+.nav-mobile a:hover { color: var(--accent); }
+.nav-mobile a:last-child { border-bottom: none; }
+.btn-mobile-booking {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    background: var(--accent);
+    color: #fff !important;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    border-bottom: none !important;
+    transition: background var(--transition);
+}
+.btn-mobile-booking:hover { background: var(--accent-dk) !important; }
+
+/* ── Footer ─────────────────────────────────────────── */
+.site-footer { background: var(--dark); color: #d4b8a8; margin-top: 80px; }
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 5% 32px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 40px;
+}
+.footer-brand { font-family:'Playfair Display',serif; font-size:1.2rem; color:#fff; margin-bottom:10px; }
+.footer-brand span { color: var(--accent); }
+.footer-desc { font-size:.85rem; line-height:1.7; color:#b8a090; }
+.footer-col h4 { font-size:.9rem; font-weight:600; color:#fff; margin-bottom:14px; }
+.footer-col ul li { margin-bottom:8px; }
+.footer-col ul li a { font-size:.85rem; color:#b8a090; transition:color var(--transition); }
+.footer-col ul li a:hover { color: var(--accent); }
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 18px 5%;
+    text-align: center;
+    font-size: .8rem;
+    color: #8a7060;
+}
+
+/* ── Utilities ──────────────────────────────────────── */
+.container { max-width:1200px; margin:0 auto; padding:0 5%; }
+.section-title { font-family:'Playfair Display',serif; font-size:1.75rem; color:var(--dark); margin-bottom:6px; }
+.section-sub { font-size:.9rem; color:var(--muted); margin-bottom:32px; }
+.section { padding: 72px 5%; }
+.section-header { text-align: center; margin-bottom: 48px; }
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 768px) {
+    .nav-desktop { display: none; }
+    .btn-nav-booking { display: none; }
+    .nav-toggle { display: flex; }
+    .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (min-width: 769px) {
+    .nav-mobile { display: none !important; }
+}

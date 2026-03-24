@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Produk – Admin Lingsir Ndalu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<div id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><div class="logo">Lingsir <span>Ndalu</span></div><div class="sub">Admin Panel</div></div>
+    <nav class="sidebar-nav">
+        <div class="nav-label">Menu Utama</div>
+        <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+        <a href="products.html" class="active"><i class="fas fa-tshirt"></i> Produk</a>
+        <a href="bookings.html"><i class="fas fa-calendar-alt"></i> Booking</a>
+        <div class="nav-label">Lainnya</div>
+        <a href="../index.html" target="_blank"><i class="fas fa-store"></i> Lihat Toko</a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="user-info">
+            <div class="user-avatar"><i class="fas fa-user"></i></div>
+            <div><div class="user-name">Admin</div><div class="user-role">Administrator</div></div>
+        </div>
+        <a href="../login.html" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</aside>
+
+<div class="admin-main">
+    <header class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+            <button id="sidebarToggle" onclick="toggleSidebar()" style="background:none;border:none;cursor:pointer;padding:4px;display:none;flex-direction:column;gap:4px" aria-label="Menu">
+                <span style="display:block;width:20px;height:2px;background:var(--dark);border-radius:2px"></span>
+                <span style="display:block;width:20px;height:2px;background:var(--dark);border-radius:2px"></span>
+                <span style="display:block;width:20px;height:2px;background:var(--dark);border-radius:2px"></span>
+            </button>
+            <div class="topbar-title">Manajemen Produk</div>
+        </div>
+        <div class="topbar-right"><a href="../index.html" target="_blank"><i class="fas fa-external-link-alt"></i> Lihat Toko</a></div>
+    </header>
+
+    <div class="admin-content">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+            <div>
+                <h1 style="font-size:1.2rem;font-weight:600;color:var(--dark)">Daftar Produk</h1>
+                <p style="font-size:.82rem;color:var(--muted);margin-top:2px">Kelola semua produk katalog toko</p>
+            </div>
+            <a href="product-form.html" class="btn btn-primary"><i class="fas fa-plus"></i> Tambah Produk</a>
+        </div>
+
+        <div id="alertBox" style="display:none" class="alert alert-success"></div>
+
+        <div class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Label</th><th>Aksi</th></tr></thead>
+                    <tbody id="productTableBody"></tbody>
+                </table>
+            </div>
+            <div id="emptyState" style="display:none;text-align:center;padding:60px;color:var(--muted)">
+                <i class="fas fa-tshirt" style="font-size:3rem;color:var(--border);margin-bottom:16px;display:block"></i>
+                <p>Belum ada produk. <a href="product-form.html" style="color:var(--accent);font-weight:600">Tambah sekarang</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/admin.js"></script>
+<script>
+// Cek flash message
+const flash = sessionStorage.getItem('productFlash');
+if (flash) { const a = document.getElementById('alertBox'); a.style.display='flex'; a.innerHTML='<i class="fas fa-check-circle"></i> '+flash; sessionStorage.removeItem('productFlash'); }
+
+function renderProducts() {
+    const prods = JSON.parse(localStorage.getItem('adminProducts') || 'null') || adminProducts;
+    const tbody = document.getElementById('productTableBody');
+    const empty = document.getElementById('emptyState');
+    if (prods.length === 0) { tbody.innerHTML=''; empty.style.display='block'; return; }
+    empty.style.display = 'none';
+    tbody.innerHTML = prods.map(p => `
+        <tr>
+            <td>
+                <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:44px;height:44px;background:#FFF5E1;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0"><i class="fas fa-tshirt"></i></div>
+                    <div>
+                        <div style="font-weight:600;font-size:.875rem;color:var(--dark)">${p.nama}</div>
+                        <div style="font-size:.75rem;color:var(--muted);margin-top:2px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.deskripsi||''}</div>
+                    </div>
+                </div>
+            </td>
+            <td><span style="background:#F7F3F1;color:var(--dark);font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:8px;text-transform:capitalize">${p.kategori}</span></td>
+            <td style="font-weight:600;color:var(--accent)">${formatRp(p.harga)}</td>
+            <td style="font-weight:500;color:${p.stok>0?'var(--dark)':'#dc3545'}">${p.stok}</td>
+            <td>${p.best_seller ? '<span style="background:#fff3cd;color:#856404;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:8px"><i class="fas fa-star"></i> Best Seller</span>' : '<span style="color:#ccc;font-size:.8rem">–</span>'}</td>
+            <td>
+                <div style="display:flex;gap:6px">
+                    <a href="product-form.html?id=${p.id}" class="btn btn-outline btn-sm"><i class="fas fa-edit"></i> Edit</a>
+                    <button class="btn btn-danger btn-sm" onclick="hapusProduk(${p.id},'${p.nama.replace(/'/g,"\\'")}')"><i class="fas fa-trash"></i></button>
+                </div>
+            </td>
+        </tr>`).join('');
+}
+
+function hapusProduk(id, nama) {
+    if (!confirm(`Hapus produk "${nama}"?`)) return;
+    let prods = JSON.parse(localStorage.getItem('adminProducts') || 'null') || adminProducts;
+    prods = prods.filter(p => p.id !== id);
+    localStorage.setItem('adminProducts', JSON.stringify(prods));
+    sessionStorage.setItem('productFlash', `Produk "${nama}" berhasil dihapus.`);
+    location.reload();
+}
+
+renderProducts();
+</script>
+</body>
+</html>
